@@ -1,0 +1,12 @@
+# Build artifacts from the code examples
+*.o
+*.i
+*.s
+*.out
+core
+core.*
+system-programming/code/**/welcome
+system-programming/code/**/sentence2words
+system-programming/code/**/sentence2words_dynamic
+system-programming/code/**/crash_demo
+system-programming/code/**/segfault_demo
