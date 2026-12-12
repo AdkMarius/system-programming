@@ -20,3 +20,14 @@ system-programming/code/**/env_lookup
 system-programming/code/**/errno_demo
 system-programming/code/**/s2w_asan
 system-programming/code/**/errors.log
+system-programming/code/**/stat_info
+system-programming/code/**/access_check
+system-programming/code/**/new_user_xml
+system-programming/code/**/file_ops
+system-programming/code/**/mycp
+system-programming/code/**/lseek_demo
+system-programming/code/**/unlink_open
+system-programming/code/lab03/*.xml
+system-programming/code/lab03/*.dat
+system-programming/code/lab03/ghost.txt
+system-programming/code/lab03/sandbox/

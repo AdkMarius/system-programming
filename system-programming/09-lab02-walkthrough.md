@@ -1,6 +1,6 @@
 # 9. Lab 2 walkthrough: general functions
 
-[← Previous: A program's environment in C](08-program-environment-in-c.md) · [Home](README.md)
+[← Previous: A program's environment in C](08-program-environment-in-c.md) · [Home](README.md) · [Next: Files, inodes and links →](10-files-inodes-links.md)
 
 Every question of Lab 2, answered and explained. Commands and outputs were run on Ubuntu (dash as `/bin/sh`, bash 5.3, GCC 15, GDB 17).
 
@@ -483,4 +483,4 @@ $2 = {0x7fffffffeeba "SHELL=/bin/bash", 0x7fffffffeeca "HISTSIZE=1000", 0x7fffff
 
 ---
 
-[← Previous: A program's environment in C](08-program-environment-in-c.md) · [Home](README.md)
+[← Previous: A program's environment in C](08-program-environment-in-c.md) · [Home](README.md) · [Next: Files, inodes and links →](10-files-inodes-links.md)

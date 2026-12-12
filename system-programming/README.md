@@ -14,7 +14,7 @@ This folder follows the course **lab by lab**. Each lab adds chapters and a `cod
 |---------|-------|--------|
 | 1 | Reminders on OSes and the Linux environment | ✅ [Lab 1](#lab-1-getting-started-with-the-environment) |
 | 2 | Interacting with the OS in C and in Shell | ✅ [Lab 2](#lab-2-general-functions-shell-vs-c) |
-| 3 | File management | ⏳ |
+| 3 | File management | ✅ [Lab 3](#lab-3-files) |
 | 4 | Processes and message-based communication | ⏳ |
 | 5 | Threads and concurrent programming | ⏳ |
 | 6 | Communication, parallelism, architecture and performance | ⏳ |
@@ -96,6 +96,43 @@ make check                   # run the fixed sentence2words under AddressSanitiz
 ./system_status "exit 3"
 bash -o pipefail ./nb_users.sh
 make clean
+```
+
+---
+
+## Lab 3: Files
+
+Goal: understand how UNIX manages files, from the **shell** and from **C**: filesystem layout, names vs inodes vs data, hard and symbolic links, metadata and rights, `umask`, owners and groups, file descriptors, and the `open`/`read`/`write`/`lseek`/`close` system calls.
+
+| # | Chapter | You will learn |
+|---|---------|----------------|
+| 10 | [Files, inodes and links](10-files-inodes-links.md) | Partitions → filesystems → mounting, the 7 file types, inodes and `stat`, the 4 timestamps (`ctime` ≠ creation), hard vs symbolic links, `.`/`..` and link counts, `umask` as a mask, setuid/setgid/sticky, how access is checked |
+| 11 | [File system calls in C](11-file-system-calls.md) | stdio vs system calls, `stat`/`lstat`/`fstat`/`statx`, `access()` and TOCTOU, `chmod`/`chown`/`umask`, `mkdir`/`link`/`symlink`/`unlink`/`rename`/`rmdir`, file descriptors, `open` flags, short reads/writes, `lseek` and holes |
+| 12 | [Lab 3 walkthrough](12-lab03-walkthrough.md) | Every lab question answered, the GDB session on `struct stat`, reviews of the handed-in answers and programs |
+
+### Code
+
+All programs are in [`code/lab03/`](code/lab03/):
+
+| File | What it is | Lab part |
+|------|------------|----------|
+| `stat_info.c` | A mini `stat`: type, rights, links, owner, size, all timestamps including birth | 3.2 |
+| `access_check.c` | Which rights does this process have on a path? | 3.3 |
+| `file_ops.c` | `mkdir`, `link`, `symlink`, `readlink`, `unlink`, `rmdir` in a sandbox | 3.3 |
+| `new_user_xml.c` | Create a file only if new (`O_EXCL`, `0600`) and write XML with `write()` | 3.4 |
+| `mycp.c` | A mini `cp` with `read`/`write` loops | 3.4 |
+| `lseek_demo.c` | Moving the offset with `lseek`, creating a sparse file | 3.4 |
+| `unlink_open.c` | A file with 0 names stays alive while it's open | 3.1 |
+| `Makefile` | `make`, `make clean` | |
+
+```bash
+cd code/lab03
+make                         # build everything with -Wall -Wextra -g
+./stat_info /etc/passwd /dev/null /tmp
+./access_check /etc/shadow
+./new_user_xml me.xml && ls -l me.xml
+./file_ops
+make clean                   # also removes the files the demos created
 ```
 
 ---
