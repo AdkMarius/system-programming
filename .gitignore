@@ -10,3 +10,13 @@ system-programming/code/**/sentence2words
 system-programming/code/**/sentence2words_dynamic
 system-programming/code/**/crash_demo
 system-programming/code/**/segfault_demo
+system-programming/code/**/sentence2words_fixed
+system-programming/code/**/args
+system-programming/code/**/getenv_demo
+system-programming/code/**/print_environ
+system-programming/code/**/system_status
+system-programming/code/**/popen_count
+system-programming/code/**/env_lookup
+system-programming/code/**/errno_demo
+system-programming/code/**/s2w_asan
+system-programming/code/**/errors.log

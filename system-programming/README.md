@@ -13,7 +13,7 @@ This folder follows the course **lab by lab**. Each lab adds chapters and a `cod
 | Session | Topic | Status |
 |---------|-------|--------|
 | 1 | Reminders on OSes and the Linux environment | ✅ [Lab 1](#lab-1-getting-started-with-the-environment) |
-| 2 | Interacting with the OS in C and in Shell | ⏳ |
+| 2 | Interacting with the OS in C and in Shell | ✅ [Lab 2](#lab-2-general-functions-shell-vs-c) |
 | 3 | File management | ⏳ |
 | 4 | Processes and message-based communication | ⏳ |
 | 5 | Threads and concurrent programming | ⏳ |
@@ -55,6 +55,46 @@ make                 # build everything with -Wall -Wextra -g
 make stages          # show the 4 compilation stages of welcome.c
 ./sentence2words_dynamic
 gdb ./sentence2words_dynamic
+make clean
+```
+
+---
+
+## Lab 2: General functions, shell vs C
+
+Goal: put each **shell** notion next to its **C** equivalent: program parameters, environment variables, launching commands from C, exit statuses and error handling (`errno`, `perror`), with GDB to follow the execution.
+
+| # | Chapter | You will learn |
+|---|---------|----------------|
+| 7 | [Shell scripting in depth](07-shell-scripting.md) | Shebang, debugging with `-x`/`-n`, variables and `${…}` expansion, `export`, `$(…)`, `$1`/`"$@"`/`shift`, quoting, `test`, `if`/`case`/loops, exit statuses, `pipefail`, functions, `cut`/`sed`/`tr`/`eval` |
+| 8 | [A program's environment in C](08-program-environment-in-c.md) | `argc`/`argv`, exit status, `getenv`, `environ`, `setenv`, `system()` and the wait status, `popen()`, `errno`/`strerror`/`perror` |
+| 9 | [Lab 2 walkthrough](09-lab02-walkthrough.md) | Every lab question answered, a full debug of the classmate's `sentence2words`, reviews of the handed-in files, the GDB session on `environ` |
+
+### Code
+
+All programs are in [`code/lab02/`](code/lab02/):
+
+| File | What it is | Lab part |
+|------|------------|----------|
+| `sentence2words_fixed.c` | The classmate's buggy program, fully fixed (passes AddressSanitizer) | 3 |
+| `filetype.sh` | Is the argument a directory or a regular file? | 4 |
+| `args.c` | What `main` receives in `argc`/`argv` | 4 |
+| `getenv_demo.c` | Read a variable with `getenv`, handle `NULL` | 4 |
+| `print_environ.c` | Dump the whole environment through `environ` | 4 |
+| `system_status.c` | Run a command with `system()` and decode its status | 5 |
+| `popen_count.c` | Read a command's output into a C variable | 5 |
+| `nb_users.sh` | Error in a pipeline: redirections, `-x`, `pipefail` | 6 |
+| `errno_demo.c` | `errno`, `strerror()` and `perror()` | 6 |
+| `env_lookup.c` | Count the variables and look one up in `environ` | 6 |
+| `Makefile` | `make`, `make check` (ASan test), `make clean` | |
+
+```bash
+cd code/lab02
+make                         # build everything with -Wall -Wextra -g
+make check                   # run the fixed sentence2words under AddressSanitizer
+./env_lookup HOME
+./system_status "exit 3"
+bash -o pipefail ./nb_users.sh
 make clean
 ```
 

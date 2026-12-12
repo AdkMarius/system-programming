@@ -1,6 +1,6 @@
 # 6. Lab 1 walkthrough: getting started with the environment
 
-[← Previous: Debugging with GDB](05-debugging-gdb.md) · [Home](README.md)
+[← Previous: Debugging with GDB](05-debugging-gdb.md) · [Home](README.md) · [Next: Shell scripting in depth →](07-shell-scripting.md)
 
 Every question of Lab 1, answered and explained. Commands and outputs were run on Ubuntu (kernel 7.x, GCC 15, GDB 17).
 
@@ -430,4 +430,4 @@ GDB shows the **signal**, the **exact line**, and the **arguments** (`p=0x0`), a
 
 ---
 
-[← Previous: Debugging with GDB](05-debugging-gdb.md) · [Home](README.md)
+[← Previous: Debugging with GDB](05-debugging-gdb.md) · [Home](README.md) · [Next: Shell scripting in depth →](07-shell-scripting.md)
