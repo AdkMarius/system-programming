@@ -1,6 +1,6 @@
 # 12. Lab 3 walkthrough: files
 
-[← Previous: File system calls in C](11-file-system-calls.md) · [Home](README.md)
+[← Previous: File system calls in C](11-file-system-calls.md) · [Home](README.md) · [Next: Processes, signals and job control →](13-processes-and-job-control.md)
 
 Every question of Lab 3, answered and explained. Commands and outputs were run on Ubuntu (ext4, GCC 15, GDB 17).
 
@@ -353,4 +353,4 @@ Correct and clean: it checks `argc`, checks `stat`'s return value with `perror`,
 
 ---
 
-[← Previous: File system calls in C](11-file-system-calls.md) · [Home](README.md)
+[← Previous: File system calls in C](11-file-system-calls.md) · [Home](README.md) · [Next: Processes, signals and job control →](13-processes-and-job-control.md)

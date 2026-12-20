@@ -31,3 +31,10 @@ system-programming/code/lab03/*.xml
 system-programming/code/lab03/*.dat
 system-programming/code/lab03/ghost.txt
 system-programming/code/lab03/sandbox/
+system-programming/code/**/fork_basics
+system-programming/code/**/run_cmd
+system-programming/code/**/zombie_orphan
+system-programming/code/**/parent_child
+system-programming/code/**/shared_file
+system-programming/code/**/pipe_demo
+system-programming/code/lab04/shared.txt

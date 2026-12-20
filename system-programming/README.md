@@ -15,7 +15,7 @@ This folder follows the course **lab by lab**. Each lab adds chapters and a `cod
 | 1 | Reminders on OSes and the Linux environment | ✅ [Lab 1](#lab-1-getting-started-with-the-environment) |
 | 2 | Interacting with the OS in C and in Shell | ✅ [Lab 2](#lab-2-general-functions-shell-vs-c) |
 | 3 | File management | ✅ [Lab 3](#lab-3-files) |
-| 4 | Processes and message-based communication | ⏳ |
+| 4 | Processes and message-based communication | ✅ [Lab 4](#lab-4-processes) |
 | 5 | Threads and concurrent programming | ⏳ |
 | 6 | Communication, parallelism, architecture and performance | ⏳ |
 
@@ -133,6 +133,44 @@ make                         # build everything with -Wall -Wextra -g
 ./new_user_xml me.xml && ls -l me.xml
 ./file_ops
 make clean                   # also removes the files the demos created
+```
+
+---
+
+## Lab 4: Processes
+
+Goal: manage processes from the **shell** and from **C**: the process tree, states and scheduling, foreground and background, signals and `trap`, `fork`/`exec`/`waitpid`, and protecting a file shared by two processes.
+
+| # | Chapter | You will learn |
+|---|---------|----------------|
+| 13 | [Processes, signals and job control](13-processes-and-job-control.md) | Virtual memory and TLB, the 13 columns of `ps -faxl`, states and scheduling algorithms, zombies vs orphans, signals, jobs, `nohup`, `trap`, pipes |
+| 14 | [Process system calls in C](14-process-system-calls.md) | `fork`, the `exec` family, `waitpid`, `sigaction`, waiting for a signal without a race, `fcntl` locks, `pipe` and `dup2` |
+| 15 | [Lab 4 walkthrough](15-lab04-walkthrough.md) | Every lab question answered, reviews of the handed-in report and program |
+
+### Code
+
+All programs are in [`code/lab04/`](code/lab04/):
+
+| File | What it is | Lab part |
+|------|------------|----------|
+| `users.sh` | List the accounts (`-h`: humans only) | 1 |
+| `trap_demo.sh` | Intercept signals and clean up on exit | 1 |
+| `parent_child.c` | The parent stops its child with a signal, then waits for it | 2 |
+| `shared_file.c` | Two processes write to one file: no protection / lock / atomic append | 2 (bonus) |
+| `fork_basics.c` | `fork()` returns twice, memory is separate | 2 |
+| `run_cmd.c` | `fork` + `execvp` + `waitpid`: the heart of a shell | 2 |
+| `zombie_orphan.c` | Make a zombie or an orphan and look at it with `ps` | 1, 3 |
+| `pipe_demo.c` | `ls \| wc -l` with `pipe` and `dup2` | |
+| `Makefile` | `make`, `make clean` | |
+
+```bash
+cd code/lab04
+make                         # build everything with -Wall -Wextra -g
+./parent_child               # then type i, then p
+./shared_file none; cat shared.txt
+./shared_file lock; cat shared.txt
+./zombie_orphan zombie
+make clean
 ```
 
 ---
