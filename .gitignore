@@ -38,3 +38,8 @@ system-programming/code/**/parent_child
 system-programming/code/**/shared_file
 system-programming/code/**/pipe_demo
 system-programming/code/lab04/shared.txt
+system-programming/code/**/threads
+system-programming/code/**/counter
+system-programming/code/**/prodcons
+system-programming/code/**/deadlock
+system-programming/code/**/*_tsan

@@ -1,6 +1,6 @@
 # 15. Lab 4 walkthrough: processes
 
-[← Previous: Process system calls in C](14-process-system-calls.md) · [Home](README.md)
+[← Previous: Process system calls in C](14-process-system-calls.md) · [Home](README.md) · [Next: Threads with Pthreads →](16-threads.md)
 
 Every question of Lab 4, answered and explained, with a review of the handed-in report and program. Commands were run on Ubuntu (kernel 7.0, GCC 15).
 
@@ -213,4 +213,4 @@ The expected elements (full diagram in [ch. 13 §13.3](13-processes-and-job-cont
 
 ---
 
-[← Previous: Process system calls in C](14-process-system-calls.md) · [Home](README.md)
+[← Previous: Process system calls in C](14-process-system-calls.md) · [Home](README.md) · [Next: Threads with Pthreads →](16-threads.md)

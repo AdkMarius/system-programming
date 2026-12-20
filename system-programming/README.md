@@ -16,7 +16,7 @@ This folder follows the course **lab by lab**. Each lab adds chapters and a `cod
 | 2 | Interacting with the OS in C and in Shell | ✅ [Lab 2](#lab-2-general-functions-shell-vs-c) |
 | 3 | File management | ✅ [Lab 3](#lab-3-files) |
 | 4 | Processes and message-based communication | ✅ [Lab 4](#lab-4-processes) |
-| 5 | Threads and concurrent programming | ⏳ |
+| 5 | Threads and concurrent programming | ✅ [Lab 5](#lab-5-threads) |
 | 6 | Communication, parallelism, architecture and performance | ⏳ |
 
 ---
@@ -170,6 +170,41 @@ make                         # build everything with -Wall -Wextra -g
 ./shared_file none; cat shared.txt
 ./shared_file lock; cat shared.txt
 ./zombie_orphan zombie
+make clean
+```
+
+---
+
+## Lab 5: Threads
+
+Goal: run several flows of execution inside one process with **Pthreads**, protect the memory they share, and make producers and consumers cooperate without wasting CPU time.
+
+| # | Chapter | You will learn |
+|---|---------|----------------|
+| 16 | [Threads with Pthreads](16-threads.md) | Process vs thread, what is shared, `pthread_create`/`join`/`detach`, passing arguments and results safely, error handling, thread-safe functions |
+| 17 | [Synchronising threads](17-thread-synchronisation.md) | Data races, ThreadSanitizer, mutexes and their cost, atomics, deadlocks, condition variables, `signal` vs `broadcast`, producer/consumer |
+| 18 | [Lab 5 walkthrough](18-lab05-walkthrough.md) | Every lab question answered, the 8 course examples explained, reviews of the handed-in programs |
+
+### Code
+
+All programs are in [`code/lab05/`](code/lab05/):
+
+| File | What it is | Lab part |
+|------|------------|----------|
+| `check.h` | Error checking for pthread functions | all |
+| `threads.c` | N threads, one structure each for arguments and results | 2.1 |
+| `counter.c` | Shared counter: no protection / mutex / atomic / local sum, with timings | 2.2 |
+| `prodcons.c` | Producers/consumers: busy waiting or condition variables | 3 |
+| `deadlock.c` | Two locks: deadlock, and the fix by ordering | |
+| `Makefile` | `make`, `make tsan` (race detection), `make clean` | |
+
+```bash
+cd code/lab05
+make                         # build everything with -Wall -Wextra -g -pthread
+./counter none; ./counter mutex
+./prodcons spin 1 4 200 5000 # compare the CPU time...
+./prodcons cond 1 4 200 5000 # ...with this one
+make tsan                    # the race reported for "counter none" is deliberate
 make clean
 ```
 
